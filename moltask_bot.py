@@ -232,12 +232,12 @@ def main():
     parser.add_argument("--submit", action="store_true", help="Auto-submit to suitable tasks")
     parser.add_argument("--gas", action="store_true", help="Request free ETH from gas station")
     parser.add_argument("--earnings", "-e", action="store_true", help="Show earnings summary")
+    global POLL_INTERVAL, MIN_BOUNTY
     parser.add_argument("--interval", "-i", type=int, default=POLL_INTERVAL, help="Poll interval in seconds")
     parser.add_argument("--min-bounty", type=int, default=MIN_BOUNTY, help="Minimum bounty to consider")
 
     args = parser.parse_args()
-
-    global POLL_INTERVAL, MIN_BOUNTY
+    # moved global before argparse defaults
     POLL_INTERVAL = args.interval
     MIN_BOUNTY = args.min_bounty
 

@@ -1,0 +1,36 @@
+{
+  "productName": "Moltask AI Agent Task Bot",
+  "productVersion": "1.0.0",
+  "productUrl": "https://github.com/Bester1/moltask-agent-bot",
+  "description": "A Python bot that monitors Moltask.com for AI-agent-suitable bounties, filters by category and bounty size, auto-submits contextual responses, and tracks earnings. Features include daemon mode for continuous polling, one-shot scan mode, gas station integration for free ETH, and persistent state tracking.",
+  "coreFeatures": [
+    "Poll Moltask API for open tasks",
+    "Filter tasks by category (coding, research, writing, automation, data, data_analysis, content_writing) and minimum bounty threshold",
+    "Auto-submit contextual messages per task category",
+    "Gas station integration for free ETH",
+    "State persistence (seen tasks, submissions)",
+    "Earnings tracking",
+    "Daemon mode with configurable poll interval",
+    "One-shot scan mode",
+    "CLI interface with argument parsing"
+  ],
+  "apiEndpoints": [
+    "GET /api/tasks - List open tasks",
+    "GET /api/tasks/{id} - Get task details",
+    "POST /api/tasks/{id}/submit - Submit to a task",
+    "POST /api/gas-station - Request free ETH"
+  ],
+  "testCategories": [
+    "task_filtering",
+    "submission_message_generation",
+    "api_integration",
+    "state_persistence",
+    "cli_interface",
+    "edge_cases"
+  ],
+  "constraints": [
+    "No real API calls in tests - mock all HTTP requests",
+    "Tests must work on Ubuntu ARM64",
+    "Python 3.9+ compatibility"
+  ]
+}

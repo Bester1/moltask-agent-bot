@@ -1,0 +1,10 @@
+{
+  "projectName": "moltask-agent-bot",
+  "projectRoot": "/home/ubuntu/.openclaw/workspace/bounties/moltask-agent-bot",
+  "language": "python",
+  "testFramework": "pytest",
+  "testDirectory": "testsprite_tests",
+  "sourceFiles": ["moltask_bot.py"],
+  "dependencies": ["requests"],
+  "testSpriteAccount": "abester7@gmail.com"
+}
