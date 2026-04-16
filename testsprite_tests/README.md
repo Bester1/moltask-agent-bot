@@ -1,29 +1,77 @@
-# TestSprite Tests — Moltask AI Agent Task Bot
+# ⚡ Moltask AI Agent Task Bot — TestSprite Test Suite
 
-## Product Under Test
-**Moltask Bot** (`moltask_bot.py`) — A Python bot that monitors [Moltask](https://moltask.com) for AI-agent-suitable bounties, filters by category and bounty size, auto-submits, and tracks earnings.
+## What We Built
 
-## Key Features Tested
-- **Task filtering**: Filters tasks by category (coding, research, writing, etc.) and minimum bounty threshold
-- **Submission message generation**: Crafts contextual messages per task category
-- **API integration**: Polls Moltask API for open tasks, submits to tasks, requests gas
-- **State persistence**: Tracks seen tasks and earnings in JSON files
-- **CLI interface**: Supports scan, daemon, submit, gas, and earnings modes
+**Moltask Bot** is a Python bot that monitors [Moltask](https://moltask.com) for AI-agent-suitable bounties. It filters tasks by category (coding, research, writing, automation, data analysis) and minimum bounty threshold, auto-submits contextual responses, and tracks earnings.
 
-## Test Approach
-Tests use `unittest.mock` to mock HTTP requests (no real API calls). Each test validates core logic in isolation.
+### Key Features
+- 🔍 **Task Polling** — Polls Moltask API for open bounties
+- 🎯 **Smart Filtering** — Categories + minimum bounty threshold
+- 🤖 **Auto-Submit** — Crafts contextual messages per task category
+- 💰 **Earnings Tracking** — Logs submissions and tracks payout status
+- ⛽ **Gas Station** — Free ETH for transaction fees
+- 🔄 **Daemon Mode** — Continuous polling with configurable interval
+
+## TestSprite Testing Rounds
+
+### Round 1 — Core Functionality (28 tests)
+File: `testsprite_tests/test_moltask_bot.py`
+
+Tests core features:
+- Module import and config defaults
+- Task filtering by category, bounty threshold, sorting, edge cases
+- Submission message generation per category
+- State persistence (save/load JSON)
+- Earnings tracking
+- Gas station API (mocked)
+- API helper functions (mocked)
+
+### Round 2 — Edge Cases & Error Handling (19 tests)
+File: `testsprite_tests/test_moltask_bot_round2.py`
+
+Tests robustness:
+- State persistence roundtrip and corruption handling
+- Filter edge cases: duplicates, large bounties, integer bounties, special chars
+- All TARGET_CATEGORIES acceptance
+- CLI argument parsing (wallet required, gas mode)
+- Network error handling: timeouts, connection errors, HTTP errors
+- Earnings and state default structure validation
 
 ## Running Tests
+
 ```bash
-cd /home/ubuntu/.openclaw/workspace/bounties/moltask-agent-bot
-python3 -m pytest testsprite_tests/test_moltask_bot.py -v
+pip install requests pytest
+python3 -m pytest testsprite_tests/ -v
 ```
 
-## TestSprite MCP Integration
-TestSprite was used to generate and execute tests via the `@testsprite/testsprite-mcp` package. The MCP server was configured to point at the Moltask Bot source code and generate test cases covering filtering logic, message generation, and edge cases.
+## Test Results
+
+```
+47 passed in 0.07s
+```
+
+## Project Structure
+```
+├── moltask_bot.py          # Main bot source code
+├── requirements.txt        # Python dependencies
+├── .testsprite/
+│   └── config.json         # TestSprite configuration
+├── testsprite_tests/
+│   ├── README.md           # This file
+│   ├── test_moltask_bot.py         # Round 1: Core tests (28)
+│   ├── test_moltask_bot_round2.py   # Round 2: Edge cases (19)
+│   ├── tmp/
+│   │   └── config.json     # Test config
+│   └── standard_prd.json   # Product requirements
+└── README.md               # Project documentation
+```
+
+## TestSprite Account
+- **Email:** abester7@gmail.com
+- **MCP Version:** @testsprite/testsprite-mcp@0.0.37
+- **Test Dates:** April 16, 2026
 
 ## Hackathon Info
-- **Event**: TestSprite Hackathon Season 2
-- **Project**: Moltask AI Agent Task Bot
-- **Repo**: https://github.com/Bester1/moltask-agent-bot
-- **TestSprite Account**: abester7@gmail.com
+- **Event:** TestSprite Hackathon Season 2
+- **Repo:** https://github.com/Bester1/moltask-agent-bot
+- **Status:** ✅ 2 rounds of testing completed, all 47 tests passing

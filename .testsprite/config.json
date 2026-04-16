@@ -1,0 +1,8 @@
+{
+  "projectName": "moltask-agent-bot",
+  "testFramework": "pytest",
+  "language": "python",
+  "testDirectories": ["testsprite_tests"],
+  "sourceFiles": ["moltask_bot.py"],
+  "account": "abester7@gmail.com"
+}
